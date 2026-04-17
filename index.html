@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PH Presidential Archives | Detailed Year Search</title>
+  <style>
+    body { background-color: white; font-family: 'Segoe UI', Arial, sans-serif; padding: 40px; color: black; line-height: 1.6; }
+    .container { max-width: 750px; margin: 0 auto; }
+    h2 { border-bottom: 2px solid #000; padding-bottom: 10px; font-weight: 800; }
+    
+    input[type="text"] {
+      width: 100%; padding: 15px; font-size: 16px; border: 2px solid #eee;
+      box-sizing: border-box; margin-bottom: 30px; border-radius: 8px; outline: none;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus { border-color: #333; }
+
+    .result-item { padding: 25px 0; border-bottom: 1px solid #eee; display: none; }
+    .pres-number { font-size: 13px; color: #888; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; }
+    .name-text { font-size: 26px; color: #000; margin: 5px 0; display: block; font-weight: bold; }
+    
+    .detail-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 15px; }
+    .detail-row { font-size: 15px; }
+    .info-title { font-weight: bold; color: #333; min-width: 160px; display: inline-block; }
+    .fact-box { background: #f9f9f9; padding: 18px; border-radius: 5px; margin-top: 15px; border-left: 4px solid #333; }
+    .fact-label { font-weight: bold; text-transform: uppercase; font-size: 12px; display: block; margin-bottom: 5px; color: #555; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Philippine Presidential Records</h2>
+  <p style="font-size: 14px; color: #666;">I-type ang taon (hal. 1899 o 1899-1901) para hanapin ang records.</p>
+  
+  <input type="text" id="searchInput" onkeyup="filterPresidents()" placeholder="Search by Year only...">
+
+  <div id="presidentsList">
+    
+    <div class="result-item" data-info="1899 1901 1899-1901">
+      <span class="pres-number">President No. 1</span>
+      <span class="name-text">Emilio Aguinaldo</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term of Office:</span> Jan 23, 1899 – Apr 1, 1901</div>
+        <div class="detail-row"><span class="info-title">Date of Birth:</span> March 22, 1869</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Carlos Aguinaldo & Trinidad Famy</div>
+        <div class="detail-row"><span class="info-title">Spouse(s):</span> Hilaria del Rosario / Maria Agoncillo</div>
+        <div class="detail-row"><span class="info-title">Death Details:</span> Feb 6, 1964</div>
+      </div>
+      <div class="fact-box">
+        <span class="fact-label">Achievements & Legacy:</span> Led the proclamation of Philippine Independence and established the First Republic.
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1935 1944 1935-1944">
+      <span class="pres-number">President No. 2</span>
+      <span class="name-text">Manuel L. Quezon</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term of Office:</span> Nov 15, 1935 – Aug 1, 1944</div>
+        <div class="detail-row"><span class="info-title">Date of Birth:</span> August 19, 1878</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Lucio Quezon & Maria Dolores Molina</div>
+        <div class="detail-row"><span class="info-title">Spouse:</span> Aurora Aragon</div>
+        <div class="detail-row"><span class="info-title">Death Details:</span> Aug 1, 1944</div>
+      </div>
+      <div class="fact-box">
+        <span class="fact-label">Achievements & Legacy:</span> Father of the National Language; first Commonwealth president.
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1943 1945 1943-1945">
+      <span class="pres-number">President No. 3</span>
+      <span class="name-text">Jose P. Laurel</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term of Office:</span> Oct 14, 1943 – Aug 17, 1945</div>
+        <div class="detail-row"><span class="info-title">Date of Birth:</span> March 9, 1891</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Sotero Laurel & Jacoba Garcia</div>
+        <div class="detail-row"><span class="info-title">Spouse:</span> Pacencia Hidalgo</div>
+        <div class="detail-row"><span class="info-title">Death Details:</span> Nov 6, 1959</div>
+      </div>
+      <div class="fact-box">
+        <span class="fact-label">Achievements & Legacy:</span> Served during the Japanese occupation; Second Republic.
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1944 1946 1944-1946">
+      <span class="pres-number">President No. 4</span>
+      <span class="name-text">Sergio Osmeña</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term of Office:</span> Aug 1, 1944 – May 28, 1946</div>
+        <div class="detail-row"><span class="info-title">Date of Birth:</span> Sept 9, 1878</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Juana Osmeña y Suico</div>
+        <div class="detail-row"><span class="info-title">Spouse:</span> Estefania Chiong Veloso / Esperanza Limjap</div>
+        <div class="detail-row"><span class="info-title">Death Details:</span> Oct 19, 1961</div>
+      </div>
+      <div class="fact-box">
+        <span class="fact-label">Achievements & Legacy:</span> Oversaw the restoration of the Commonwealth after WWII.
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1946 1948 1946-1948">
+      <span class="pres-number">President No. 5</span>
+      <span class="name-text">Manuel Roxas</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term of Office:</span> May 28, 1946 – Apr 15, 1948</div>
+        <div class="detail-row"><span class="info-title">Date of Birth:</span> Jan 1, 1892</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Gerardo Roxas & Rosario Acuña</div>
+        <div class="detail-row"><span class="info-title">Spouse:</span> Trinidad de Leon</div>
+        <div class="detail-row"><span class="info-title">Death Details:</span> Apr 15, 1948</div>
+      </div>
+      <div class="fact-box">
+        <span class="fact-label">Achievements & Legacy:</span> First president of the independent Third Republic.
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1948 1953 1948-1953">
+      <span class="pres-number">President No. 6</span>
+      <span class="name-text">Elpidio Quirino</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 1948 – 1953</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Mariano Quirino & Gregoria Rivera</div>
+        <div class="detail-row"><span class="info-title">Spouse:</span> Alicia Syquia</div>
+        <div class="detail-row"><span class="info-title">Death Details:</span> Feb 29, 1956</div>
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1953 1957 1953-1957">
+      <span class="pres-number">President No. 7</span>
+      <span class="name-text">Ramon Magsaysay</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 1953 – 1957</div>
+        <div class="detail-row"><span class="info-title">Spouse:</span> Luz Banzon</div>
+        <div class="detail-row"><span class="info-title">Death Details:</span> March 17, 1957 (Plane Crash)</div>
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1957 1961 1957-1961">
+      <span class="pres-number">President No. 8</span>
+      <span class="name-text">Carlos P. Garcia</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 1957 – 1961</div>
+        <div class="detail-row"><span class="info-title">Legacy:</span> Filipino First Policy.</div>
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1961 1965 1961-1965">
+      <span class="pres-number">President No. 9</span>
+      <span class="name-text">Diosdado Macapagal</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 1961 – 1965</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Urbano Macapagal & Romana Pangan</div>
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1965 1986 1965-1986">
+      <span class="pres-number">President No. 10</span>
+      <span class="name-text">Ferdinand Marcos Sr.</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 1965 – 1986</div>
+        <div class="detail-row"><span class="info-title">Spouse:</span> Imelda Romualdez</div>
+        <div class="detail-row"><span class="info-title">Death Details:</span> Sept 28, 1989</div>
+      </div>
+      <div class="fact-box">
+        <span class="fact-label">Achievements:</span> Martial Law and infrastructure.
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1986 1992 1986-1992">
+      <span class="pres-number">President No. 11</span>
+      <span class="name-text">Corazon C. Aquino</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 1986 – 1992</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Jose Cojuangco & Demetria Sumulong</div>
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1992 1998 1992-1998">
+      <span class="pres-number">President No. 12</span>
+      <span class="name-text">Fidel V. Ramos</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 1992 – 1998</div>
+        <div class="detail-row"><span class="info-title">Legacy:</span> Tiger Cub Economy.</div>
+      </div>
+    </div>
+
+    <div class="result-item" data-info="1998 2001 1998-2001">
+      <span class="pres-number">President No. 13</span>
+      <span class="name-text">Joseph Estrada</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 1998 – 2001</div>
+        <div class="detail-row"><span class="info-title">Status:</span> Alive</div>
+      </div>
+    </div>
+
+    <div class="result-item" data-info="2001 2010 2001-2010">
+      <span class="pres-number">President No. 14</span>
+      <span class="name-text">Gloria Macapagal Arroyo</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 2001 – 2010</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Diosdado Macapagal</div>
+      </div>
+    </div>
+
+    <div class="result-item" data-info="2010 2016 2010-2016">
+      <span class="pres-number">President No. 15</span>
+      <span class="name-text">Benigno S. Aquino III</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term:</span> 2010 – 2016</div>
+        <div class="detail-row"><span class="info-title">Death Details:</span> June 24, 2021</div>
+      </div>
+    </div>
+
+    <div class="result-item" data-info="2016 2022 2016-2022">
+      <span class="pres-number">President No. 16</span>
+      <span class="name-text">Rodrigo Duterte</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term of Office:</span> June 30, 2016 – June 30, 2022</div>
+        <div class="detail-row"><span class="info-title">Date of Birth:</span> March 28, 1945</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Vicente Duterte & Soledad Roa</div>
+        <div class="detail-row"><span class="info-title">Spouse:</span> Elizabeth Zimmerman / Honeylet Avanceña</div>
+      </div>
+      <div class="fact-box">
+        <span class="fact-label">Legacy:</span> Build! Build! Build! program.
+      </div>
+    </div>
+
+    <div class="result-item" data-info="2022 2028 present">
+      <span class="pres-number">President No. 17</span>
+      <span class="name-text">Ferdinand Marcos Jr.</span>
+      <div class="detail-grid">
+        <div class="detail-row"><span class="info-title">Term of Office:</span> June 30, 2022 – Present</div>
+        <div class="detail-row"><span class="info-title">Date of Birth:</span> Sept 13, 1957</div>
+        <div class="detail-row"><span class="info-title">Parents:</span> Ferdinand Marcos Sr. & Imelda Romualdez</div>
+        <div class="detail-row"><span class="info-title">Spouse:</span> Louise "Liza" Araneta</div>
+      </div>
+      <div class="fact-box">
+        <span class="fact-label">Legacy:</span> Bagong Pilipinas campaign.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function filterPresidents() {
+    let input = document.getElementById('searchInput').value.toLowerCase().trim();
+    let items = document.getElementsByClassName('result-item');
+
+    for (let i = 0; i < items.length; i++) {
+      let info = items[i].getAttribute('data-info');
+      
+      // Strict year search: search bar only reads data-info (which contains years)
+      if (input !== "" && info.includes(input)) {
+        items[i].style.display = "block";
+      } else {
+        items[i].style.display = "none";
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
